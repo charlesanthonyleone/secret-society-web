@@ -340,7 +340,7 @@ function update(){
   };
   linkSel.classed("dim", linkDim);
   linkSel.attr("stroke-width", l => (sel && sel.kind === "node" && (l.source.id === sel.id || l.target.id === sel.id)) ? 3 : (LT[l.type].documented ? 1.8 : 1.6));
-  $("#stageStatus").textContent = visN + " societies · " + visL + " threads · to " + state.year;
+  $("#stageStatus").textContent = visN + " societies · " + visL + (visL === 1 ? " thread" : " threads") + " · to " + state.year;
 }
 setYear(1930);
 

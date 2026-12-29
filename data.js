@@ -56,7 +56,7 @@ nodes: [
   desc:"From the late 1500s, Scottish lodges began admitting gentlemen who were not working masons, the “speculative” Masons. Elias Ashmole recorded his initiation at Warrington in 1646. The lodges kept the old charges, words and signs, and turned them toward moral philosophy.",
   members:["William Schaw, Master of Works to James VI","Elias Ashmole (initiated 1646)","Sir Robert Moray (initiated 1641)"],
   sources:["David Stevenson, The Origins of Freemasonry (1988)","David Stevenson, The First Freemasons: Scotland’s Early Lodges and Their Members (1988)"]},
- {id:"grandlodge", name:"Premier Grand Lodge of England", short:"Grand Lodge 1717", mshort:"Grand Lodge 1717", year:1717, founded:"24 June 1717 · Goose and Gridiron tavern, London", family:"mason",
+ {id:"grandlodge", name:"Premier Grand Lodge of England", short:"Grand Lodge 1717", mshort:"Grand Lodge", year:1717, founded:"24 June 1717 · Goose and Gridiron tavern, London", family:"mason",
   desc:"Four London lodges joined to form a Grand Lodge on St. John the Baptist’s Day, 1717. James Anderson’s Constitutions (1723) gave it a printed rulebook and legendary history. From London, organized Freemasonry spread across Europe and the Atlantic world.",
   members:["Anthony Sayer, first Grand Master","George Payne","John Theophilus Desaguliers","James Anderson, author of the Constitutions"],
   sources:["James Anderson, The Constitutions of the Free-Masons (1723)","Ric Berman, The Foundations of Modern Freemasonry (2012)"]},
