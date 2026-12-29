@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Society Web · The Charcoal Burners and the Hidden Lineages</title>
+<meta name="description" content="An interactive candlelit archive of secret and fraternal societies and the lineages claimed between them, centered on the charcoal burners and the Carbonari.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23120d09'/><path d='M16 5c3 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3 0-6 1-9z' fill='%23ff8a3d'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <nav class="topnav" aria-label="Sections">
+    <a href="#web" class="brand"><span class="flame" aria-hidden="true"></span>Secret Society Web</a>
+    <div class="navlinks">
+      <a href="#web">The Web</a>
+      <a href="#societies">Societies</a>
+      <a href="#reading">How to Read</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <p class="eyebrow">A candlelit archive of hidden fraternities</p>
+    <h1 class="hero-title"><span>Secret</span> <span>Society</span> <em>Web</em></h1>
+    <p class="hero-sub">The charcoal burners at the centre: the forest brotherhood of the <strong>Bons Cousins Charbonniers</strong> and the <strong>Carbonari</strong>, and every documented, borrowed, rival and legendary thread that ties them to Freemasonry, the Illuminati, the Rosicrucians, the Templars and the revolutionary underground.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ember" href="#web">Explore the Web</a>
+      <a class="btn btn-ghost" href="#societies">Browse the Societies</a>
+    </div>
+    <dl class="hero-stats" id="heroStats"></dl>
+  </div>
+  <div class="hero-rule" aria-hidden="true"><span>✦</span></div>
+</header>
+
+<main>
+<section class="section" id="web">
+  <div class="section-head">
+    <p class="kicker">I · The Graph</p>
+    <h2>The Web of Lineages</h2>
+    <p class="section-lede">Drag the year to watch the web grow century by century. Tap any glowing node to open its dossier. Solid threads are documented; dashed threads are claimed or legendary.</p>
+  </div>
+
+  <div class="controls" id="controls">
+    <div class="control search-control">
+      <label for="search">Search the archive</label>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Society, member or place…" autocomplete="off">
+        <ul class="search-results" id="searchResults" hidden></ul>
+      </div>
+    </div>
+
+    <div class="control timeline-control">
+      <label for="year">Timeline · web grown to <output id="yearOut">1930</output></label>
+      <div class="timeline-row">
+        <button class="play" id="playBtn" type="button" aria-label="Play the timeline">▶</button>
+        <input id="year" type="range" min="1100" max="1930" step="1" value="1930">
+      </div>
+      <div class="ticks" aria-hidden="true"><span>1100</span><span>1300</span><span>1500</span><span>1700</span><span>1800</span><span>1930</span></div>
+    </div>
+
+    <div class="control">
+      <span class="label" id="eraLabel">Filter by era</span>
+      <div class="chips" id="eraChips" role="group" aria-labelledby="eraLabel"></div>
+    </div>
+
+    <div class="control">
+      <span class="label" id="linkLabel">Filter by link type</span>
+      <div class="chips" id="linkChips" role="group" aria-labelledby="linkLabel"></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg id="graph" role="img" aria-label="Force-directed graph of secret societies"></svg>
+    <div class="stage-tools">
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomReset" aria-label="Reset view">⌖</button>
+    </div>
+    <div class="stage-status" id="stageStatus"></div>
+    <div class="stage-hint">Drag nodes · scroll or pinch to zoom · tap a thread for its source</div>
+
+    <aside class="panel" id="panel" aria-live="polite" hidden>
+      <button class="panel-close" id="panelClose" type="button" aria-label="Close dossier">×</button>
+      <div class="panel-body" id="panelBody"></div>
+    </aside>
+  </div>
+
+  <div class="legend" id="legend">
+    <div class="legend-group">
+      <h3>Threads</h3>
+      <ul id="legendLinks"></ul>
+    </div>
+    <div class="legend-group">
+      <h3>Families</h3>
+      <ul id="legendFamilies"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="societies">
+  <div class="section-head">
+    <p class="kicker">II · The Register</p>
+    <h2>The Societies</h2>
+    <p class="section-lede">Every node in the web, grouped by family. Choose one to open its dossier and light up its threads.</p>
+  </div>
+  <div class="register" id="register"></div>
+</section>
+
+<section class="section" id="reading">
+  <div class="section-head">
+    <p class="kicker">III · Method</p>
+    <h2>How to Read the Web</h2>
+    <p class="section-lede">Secret societies loved to invent ancient pedigrees. This archive keeps what the records show apart from what the orders claimed about themselves.</p>
+  </div>
+  <div class="method-grid">
+    <article class="method-card">
+      <div class="method-line solid"></div>
+      <h3>Solid threads · documented</h3>
+      <p>Shared members, borrowed ritual or organization, a traceable descent, or open rivalry and suppression, supported by lodge records, seized papers or modern scholarship.</p>
+    </article>
+    <article class="method-card">
+      <div class="method-line dashed"></div>
+      <h3>Dashed threads · claimed</h3>
+      <p>Lineages an order claimed for itself, or that popular writers later claimed for it, such as the Templar origin of Freemasonry. Shown, labelled, and never treated as fact.</p>
+    </article>
+    <article class="method-card">
+      <div class="method-ember" aria-hidden="true"></div>
+      <h3>The ember at the centre</h3>
+      <p>The Carbonari sit at the heart of the web, ringed by the Bons Cousins Charbonniers and the French Charbonnerie, the charcoal-burner tradition they drew on and carried abroad.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="section-head">
+    <p class="kicker">IV · Bibliography</p>
+    <h2>Sources</h2>
+    <p class="section-lede">The books and studies cited on the threads and in the dossiers.</p>
+  </div>
+  <ol class="sources" id="sourceList"></ol>
+</section>
+</main>
+
+<footer class="footer">
+  <p><span class="flame" aria-hidden="true"></span> Secret Society Web · an archive of documented ties and claimed lineages</p>
+  <a href="#top">Back to the top ↑</a>
+</footer>
+
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
